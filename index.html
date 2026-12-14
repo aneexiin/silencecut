@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SilenceCut · Offline audio editor</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap flex">
+<strong class="brand"><svg viewBox="0 0 42 42" width="38" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#115849"/><path stroke="#bdfaab" stroke-width="3.5" stroke-linecap="round" d="M9 19v5m6-12v18m6-22v26m6-19v12m6-9v5"/></svg>SilenceCut</strong>
+<span class="privacy" data-text="privacy"></span><button id="lang">EN</button>
+</div></header>
+<main class="wrap">
+<div class="flex title"><div><h1 data-text="title"></h1><p data-text="hint"></p></div>
+<button id="open" class="main"><span>＋</span> <b data-text="open"></b></button></div>
+<input type="file" id="file" hidden accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac">
+<div role="status" id="notice"></div>
+<div class="board">
+<section class="studio">
+<div class="flex"><div class="filename"><em id="demo">DEMO</em><b id="name"></b></div><div class="tabs"><button id="before" data-text="before"></button><button id="after" data-text="after"></button></div></div>
+<canvas id="wave" height="176" tabindex="0" role="slider" aria-label="Timeline" aria-valuemin="0"></canvas>
+<div class="flex transport"><button id="play" aria-label="Play">▶</button><button id="rewind" aria-label="Restart">↶</button><span id="time"></span><small data-text="legend"></small></div>
+</section>
+<section class="settings card"><div class="flex"><h2 data-text="settings"></h2><button id="reset" data-text="reset"></button></div>
+<label><span data-text="gate"></span><output id="dbVal"></output><input id="db" type="range" min="-65" max="-15" value="-36"></label>
+<label><span data-text="minimum"></span><output id="minVal"></output><input id="min" type="range" min="200" max="2000" step="50" value="550"></label>
+<label><span data-text="keep"></span><output id="keepVal"></output><input id="keep" type="range" min="60" max="500" step="20" value="180"></label>
+</section>
+<section class="card review"><div class="flex"><h2><span data-text="review"></span> <em id="count"></em></h2><button id="all"></button></div>
+<p data-text="reviewHint"></p><div id="rows"></div></section>
+<section class="card result"><h2 data-text="result"></h2><div class="numbers"><span id="original"></span> → <strong id="short"></strong></div>
+<p id="savings"></p><button class="main" id="save">↓ <b data-text="export"></b></button></section>
+</div>
+<footer><span data-text="foot"></span><a href="https://github.com/aneexiin/silencecut">GitHub ↗</a></footer>
+</main><script src="audio.js"></script><script src="app.js"></script></body></html>
